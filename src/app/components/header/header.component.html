@@ -1,0 +1,94 @@
+
+<header class="sticky top-0 z-50 w-full transition-all duration-300"
+  [ngClass]="isScrolled ? 'bg-background/80 backdrop-blur-md shadow-sm' : 'bg-transparent'">
+  <div class="container mx-auto flex h-16 items-center justify-between px-4 ">
+    <a href="#" class="flex items-center space-x-2 text-xl font-bold" (click)="closeMenu()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+      <span>Mi Portafolio</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center space-x-6">
+      <ng-container *ngFor="let item of navItems">
+        <a [href]="item.href" class="text-sm font-medium transition-colors hover:text-primary">
+          {{ item.name }}
+        </a>
+      </ng-container>
+      <button class="rounded-md p-2 hover:bg-muted" (click)="toggleTheme()" aria-label="Toggle theme">
+        <svg *ngIf="themeService.isDarkTheme()" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" class="h-5 w-5">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg *ngIf="!themeService.isDarkTheme()" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" class="h-5 w-5">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Navigation Toggle -->
+    <div class="flex items-center md:hidden">
+      <button class="rounded-md p-2 hover:bg-muted mr-2" (click)="toggleTheme()" aria-label="Toggle theme">
+        <svg *ngIf="themeService.isDarkTheme()" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" class="h-5 w-5">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg *ngIf="!themeService.isDarkTheme()" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" class="h-5 w-5">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+      <button class="rounded-md p-2 hover:bg-muted" (click)="toggleMenu()" aria-label="Toggle menu">
+        <svg *ngIf="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="h-5 w-5">
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+        <svg *ngIf="isMenuOpen" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="h-5 w-5">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div *ngIf="isMenuOpen" class="absolute top-16 left-0 right-0 bg-background shadow-md md:hidden">
+      <nav class="flex flex-col p-4">
+        <ng-container *ngFor="let item of navItems">
+          <a [href]="item.href" class="py-2 text-sm font-medium transition-colors hover:text-primary"
+            (click)="closeMenu()">
+            {{ item.name }}
+          </a>
+        </ng-container>
+      </nav>
+    </div>
+  </div>
+</header>
